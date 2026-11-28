@@ -124,6 +124,16 @@ If the router gives a bulb a new IP address, the pinned entry is wrong.
 Make sure that Lumo has Local Network permission (see above).
 Without it, macOS blocks the messages with "No route to host".
 
+### Lumo finds the bulbs but cannot change them
+
+The bulbs reply with `"Invalid params"` to each command, and each reply has an `hmac` field.
+This occurs when the WiZ app accepts only signed local commands.
+The WiZ app can select this when you set up a bulb again, for example after a Wi-Fi password change.
+
+To fix it, open the WiZ app and go to **Settings > Security**.
+Keep **Allow local** on and select **Allow all controls**.
+Then any device on your network can control the bulbs.
+
 ## How it works
 
 WiZ bulbs accept JSON commands over UDP on port 38899.
@@ -140,7 +150,7 @@ To read how we found this, see [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 - Lumo looks for bulbs only in /24 networks (for example `192.168.1.0` to `192.168.1.255`).
 - The WiZ app can sign local commands (HMAC).
   Lumo does not sign commands.
-  If WiZ turns on signing for your home or in a new firmware, Lumo can stop working.
+  If **Only verified controls** is selected in the WiZ app, Lumo cannot change the bulbs (see Troubleshooting).
 - Lumo was tested with WiZ full colour bulbs (module `ESP25_SHRGB_01`, firmware 1.38.0).
 
 ## Demo animation
