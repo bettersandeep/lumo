@@ -164,7 +164,7 @@ mkdir -p build && swift icon.swift build/icon.png && swift docs/demo.swift build
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+AGPL-3.0-only. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
